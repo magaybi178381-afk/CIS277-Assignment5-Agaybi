@@ -56,3 +56,10 @@ void dfsVisit(const Graph& graph, Vertex current, std::vector<bool>& visited,
     }
 }
 }
+
+std::vector<Vertex> depthFirstOrder(const Graph& graph, Vertex start) {
+    std::vector<bool> visited(graph.size(), false);  // fresh state each call
+    std::vector<Vertex> order;
+    dfsVisit(graph, start, visited, order);
+    return order;
+}
