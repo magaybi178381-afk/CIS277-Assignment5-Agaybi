@@ -6,9 +6,9 @@ Name: Marc Agaybi
 ## Design
 
 **Initial plan and predictions (written before implementation)**
-**Building the graph.** Make one empty row per vertex. For each pair `(u, v)`, push `v` onto row `u` and `u` onto row `v`. Afterward, sort each row and remove duplicates, so repeated or reversed input edges appear once and neighbors are in ascending order.
+**Building the graph.** Make one empty row per vertex. For each pair (u, v), push v onto row u and u onto row v. Afterward, sort each row and remove duplicates, so repeated or reversed input edges appear once and neighbors are in ascending order.
 
-**BFS plan.** The `std::queue<Vertex>` holds discovered vertices whose neighbors have not yet been examined. A vertex is marked visited when it is pushed, and its parent is recorded at that moment (first discovery). Once the goal is found, follow parents back to the start and reverse. If the queue empties first, return an empty vector. `start == goal` returns `{start}`.
+**BFS plan.** The std::queue<Vertex> holds discovered vertices whose neighbors have not yet been examined. A vertex is marked visited when it is pushed, and its parent is recorded at that moment (first discovery). Once the goal is found, follow parents back to the start and reverse. If the queue empties first, return an empty vector. start == goal returns {start}.
 
 **DFS plan.** A recursive helper marks the vertex and records it on entry, then loops over neighbors in ascending order, recursing on unseen ones. When a branch has no unseen neighbors, its call returns to the caller, which continues with its next neighbor.
 
@@ -56,20 +56,20 @@ g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/student_tests.cpp GraphSearch.c
 | Build | Duplicate/reversed edges, isolated vertex, empty graph | sorted, unique rows; isolated row empty; 0 rows | same | PASS |
 | Unchanged | Graph compared before/after searches | equal | equal | PASS |
 
-`student_tests`: 20/20 passed.
+student_tests: 20/20 passed.
 
 Assignment 5 Validator result: all checks passed
 
 ## Analysis Questions
 **1. Why does C remain ahead of D after BFS processes B? How does this affect E's parent?**
-BFS is first-in, first-out. A enqueued B and C, so C entered the queue before D (which B discovers later). The queue is `[C, D]` after B. C is therefore processed first and discovers E, making C the parent of E. When D later looks at E it is already visited, so the parent is not overwritten. That gives the shortest route A→C→E.
+BFS is first-in, first-out. A enqueued B and C, so C entered the queue before D (which B discovers later). The queue is [C, D] after B. C is therefore processed first and discovers E, making C the parent of E. When D later looks at E it is already visited, so the parent is not overwritten. That gives the shortest route A→C→E.
 
 **2. What does the DFS call for C do when both neighbors are marked? Which call resumes?**
-`dfs(C)` checks A and E, finds both visited, does nothing, and returns. On the original map, `dfs(E)` resumes: it skips D (marked) and visits F.
+dfs(C) checks A and E, finds both visited, does nothing, and returns. On the original map, dfs(E) resumes: it skips D (marked) and visits F.
 
 **3. Complexity** (V vertices, E edges)
-- BFS: time O(V + E); every vertex is enqueued at most once and each adjacency entry is examined once. Auxiliary space O(V): `visited`, `parent`, queue (at most V), and the returned path (at most V).
-- DFS: time O(V + E). Auxiliary space O(V): `visited`, recursion stack (depth up to V on a path-like graph), and the returned order.
+- BFS: time O(V + E); every vertex is enqueued at most once and each adjacency entry is examined once. Auxiliary space O(V): visited, parent, queue (at most V), and the returned path (at most V).
+- DFS: time O(V + E). Auxiliary space O(V): visited, recursion stack (depth up to V on a path-like graph), and the returned order.
 - Building the graph also costs O(V + E log E) for the per-row sorts.
 
 ## AI Use
